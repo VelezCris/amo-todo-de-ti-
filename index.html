@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>💕 Mi Amor Eterno 💕</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        overflow:hidden;
+        background: linear-gradient(135deg, #0c0c0c 0%, #1a0a1e 50%, #0c0c0c 100%);
+        height:100vh;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position:relative;
+        animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(255, 20, 147, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(255, 182, 193, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .scene{
+        width:100%;
+        height:100vh;
+        perspective:1200px;
+        overflow:hidden;
+        position:relative;
+    }
+
+    .galaxy{
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform-style:preserve-3d;
+        animation: rotateGalaxy 30s linear infinite;
+        will-change: transform;
+    }
+
+    .text{
+        position:absolute;
+        color:#ffb6c1;
+        font-size:16px;
+        font-weight:300;
+        white-space:nowrap;
+        text-align:center;
+        text-shadow: 0 0 10px rgba(255, 182, 193, 0.4);
+        font-family: 'Segoe UI', sans-serif;
+        letter-spacing: 0.5px;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .heart-image{
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        object-fit:cover;
+        z-index:10;
+        border: 3px solid rgba(255, 215, 0, 0.8);
+        box-shadow: 0 0 30px rgba(255, 20, 147, 0.5);
+        background: linear-gradient(45deg, rgba(255, 182, 193, 0.1) 0%, rgba(255, 105, 180, 0.1) 50%, rgba(255, 215, 0, 0.1) 100%);
+        filter: brightness(1.05) contrast(1.05);
+        will-change: box-shadow;
+        animation: imageGlow 6s ease-in-out infinite;
+    }
+
+    @keyframes imageGlow {
+        0% {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        100% {
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.6);
+        }
+    }
+
+    @keyframes rotateGalaxy{
+        0%{
+            transform:
+                translate(-50%, -50%)
+                rotateY(0deg)
+                scale(1);
+        }
+
+        100%{
+            transform:
+                translate(-50%, -50%)
+                rotateY(360deg)
+                scale(1);
+        }
+    }
+
+    .stars{
+        position:absolute;
+        width:100%;
+        height:100%;
+        background:
+        radial-gradient(circle, rgba(255, 215, 0, 0.6) 1px, transparent 1px);
+        background-size:80px 80px;
+        opacity:0.3;
+        will-change: opacity;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0.2; }
+        100% { opacity: 0.4; }
+    }
+
+    /* Corazones flotantes decorativos */
+    .floating-hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .floating-heart {
+        position: absolute;
+        color: rgba(255, 20, 147, 0.6);
+        font-size: 24px;
+        animation: falling 8s linear infinite;
+        user-select: none;
+        will-change: transform;
+        left: 0;
+        top: -50px;
+    }
+
+    .floating-heart:nth-child(1) { left: 5%; animation-delay: 0s; animation-duration: 8s; }
+    .floating-heart:nth-child(2) { left: 10%; animation-delay: 1s; animation-duration: 9s; }
+    .floating-heart:nth-child(3) { left: 15%; animation-delay: 2s; animation-duration: 7.5s; }
+    .floating-heart:nth-child(4) { left: 20%; animation-delay: 0.5s; animation-duration: 8.5s; }
+    .floating-heart:nth-child(5) { left: 25%; animation-delay: 1.5s; animation-duration: 9s; }
+    .floating-heart:nth-child(6) { left: 30%; animation-delay: 2.5s; animation-duration: 7.8s; }
+    .floating-heart:nth-child(7) { left: 35%; animation-delay: 0.2s; animation-duration: 8.2s; }
+    .floating-heart:nth-child(8) { left: 40%; animation-delay: 1.2s; animation-duration: 8.8s; }
+    .floating-heart:nth-child(9) { left: 45%; animation-delay: 2.2s; animation-duration: 7.9s; }
+    .floating-heart:nth-child(10) { left: 50%; animation-delay: 0.8s; animation-duration: 8.5s; }
+    .floating-heart:nth-child(11) { left: 55%; animation-delay: 1.8s; animation-duration: 8s; }
+    .floating-heart:nth-child(12) { left: 60%; animation-delay: 2.8s; animation-duration: 9s; }
+    .floating-heart:nth-child(13) { left: 65%; animation-delay: 0.3s; animation-duration: 8.3s; }
+    .floating-heart:nth-child(14) { left: 70%; animation-delay: 1.3s; animation-duration: 8.7s; }
+    .floating-heart:nth-child(15) { left: 75%; animation-delay: 2.3s; animation-duration: 7.7s; }
+    .floating-heart:nth-child(16) { left: 80%; animation-delay: 0.7s; animation-duration: 8.4s; }
+    .floating-heart:nth-child(17) { left: 85%; animation-delay: 1.7s; animation-duration: 8.9s; }
+    .floating-heart:nth-child(18) { left: 90%; animation-delay: 2.7s; animation-duration: 8s; }
+    .floating-heart:nth-child(19) { left: 95%; animation-delay: 0.9s; animation-duration: 8.6s; }
+    .floating-heart:nth-child(20) { left: 12%; animation-delay: 3s; animation-duration: 8.1s; }
+
+    @keyframes falling {
+        0% {
+            transform: translateY(-50px) rotateZ(0deg);
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) rotateZ(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes messageFade {
+        0% { opacity: 0.6; transform: translateX(-50%) translateY(0px); }
+        100% { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Estilos para móviles */
+    @media (max-width: 768px) {
+        .text {
+            font-size: 12px !important;
+        }
+        
+        .heart-image {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        
+        #welcomeMessage {
+            font-size: 16px !important;
+            padding: 20px !important;
+            max-width: 90% !important;
+        }
+        
+        #playButton {
+            top: 15px !important;
+            right: 15px !important;
+            padding: 10px 20px !important;
+            font-size: 12px !important;
+            min-height: 44px !important;
+        }
+        
+        #musicIndicator {
+            top: 15px !important;
+            left: 15px !important;
+            font-size: 18px !important;
+        }
+        
+        #volumeControl {
+            top: 50px !important;
+            left: 15px !important;
+            width: 120px !important;
+            height: 20px !important;
+        }
+        
+        #romanticMessage {
+            bottom: 15px !important;
+            font-size: 14px !important;
+        }
+        
+        .galaxy {
+            animation-duration: 20s !important;
+        }
+    }
+
+    /* Estilos para móviles muy pequeños */
+    @media (max-width: 480px) {
+        .text {
+            font-size: 10px !important;
+        }
+        
+        .heart-image {
+            width: 80px !important;
+            height: 80px !important;
+        }
+        
+        #welcomeMessage {
+            font-size: 14px !important;
+            padding: 15px !important;
+            max-width: 95% !important;
+            line-height: 1.4 !important;
+        }
+        
+        #volumeControl {
+            width: 100px !important;
+        }
+        
+        #romanticMessage {
+            font-size: 12px !important;
+            bottom: 10px !important;
+        }
+        
+        .floating-heart {
+            font-size: 16px !important;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div id="welcomeMessage" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:linear-gradient(135deg, rgba(0,0,0,0.9), rgba(26,10,30,0.9)); color:#ffb6c1; padding:30px 40px; border-radius:20px; text-align:center; z-index:1000; font-size:20px; border:2px solid rgba(255,182,193,0.3); box-shadow:0 8px 32px rgba(255,20,147,0.3); backdrop-filter:blur(10px); font-family:'Segoe UI', sans-serif; font-weight:300; line-height:1.6;">
+    💕 Haz clic en cualquier lugar para activar la música romántica 💕<br>
+    <span style="font-size:16px; opacity:0.8;">Una sorpresa especial te espera...</span>
+</div>
+
+<div class="stars"></div>
+
+<div class="floating-hearts">
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💖</div>
+    <div class="floating-heart">💗</div>
+    <div class="floating-heart">💓</div>
+    <div class="floating-heart">💞</div>
+    <div class="floating-heart">💘</div>
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💖</div>
+    <div class="floating-heart">💗</div>
+    <div class="floating-heart">💓</div>
+    <div class="floating-heart">💞</div>
+    <div class="floating-heart">💘</div>
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💖</div>
+    <div class="floating-heart">💗</div>
+    <div class="floating-heart">💓</div>
+    <div class="floating-heart">💞</div>
+    <div class="floating-heart">💘</div>
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💖</div>
+</div>
+
+<div class="scene">
+    <div class="galaxy" id="galaxy">
+        <img src="i.1.png" alt="Foto especial" class="heart-image">
+    </div>
+</div>
+
+<audio id="backgroundMusic" autoplay loop>
+    <source src="audi.mp3" type="audio/mpeg">
+</audio>
+
+<button id="playButton" style="position:absolute; top:20px; right:20px; padding:12px 24px; background:linear-gradient(45deg, #ff1493, #ffb6c1); color:white; border:none; border-radius:25px; cursor:pointer; z-index:1000; display:none; font-weight:600; box-shadow:0 4px 15px rgba(255,20,147,0.3); transition:all 0.3s ease; font-family:'Segoe UI', sans-serif;">
+    ▶️ Reproducir Música
+</button>
+
+<div id="musicIndicator" style="position:absolute; top:20px; left:20px; color:#ffb6c1; font-size:24px; z-index:1000; display:none; text-shadow:0 0 10px rgba(255,182,193,0.5); font-family:'Segoe UI', sans-serif;">
+    🎵 Música ON
+</div>
+
+<input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5" style="position:absolute; top:60px; left:20px; z-index:1000; display:none; background:#ffb6c1; border-radius:10px; height:6px; cursor:pointer;">
+
+<div id="romanticMessage" style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%); color:#ffb6c1; text-align:center; z-index:1000; display:none; font-size:18px; text-shadow:0 0 10px rgba(255,182,193,0.5); font-family:'Segoe UI', sans-serif; font-weight:300; opacity:0; animation: messageFade 3s ease-in-out infinite alternate;">
+    💕 Para mi amor eterno 💕
+</div>
+
+<script>
+
+const galaxy = document.getElementById("galaxy");
+
+const words = [
+    "Mi amor 💕",
+    "Mi vida ❤️",
+    "Bebé 👶",
+    "Mi cielo ☁️",
+    "Corazón 💖",
+    "Cariño 😘",
+    "Princesa 👑",
+    "Príncipe 🤴",
+    "Bombón 🍬",
+    "Mi reina 👸",
+    "Mi rey 🤴",
+    "Angelito 😇",
+    "Tesoro 💎",
+    "Chiquita 👧",
+    "Chiquito 👦",
+    "Dulzura 🍭",
+    "Mi sol ☀️",
+    "Gordita 🐷",
+    "Gordito 🐷",
+    "Osita 🐻",
+    "Osito 🐻",
+    "Conejita 🐰",
+    "Conejito 🐰",
+    "Muñeca 👸",
+    "Muñeco 🤵",
+    "Mi luna 🌙",
+    "Estrellita ⭐",
+    "Pollita 🐔",
+    "Pollito 🐔",
+    "Amorcito 💕",
+    "Bebecita 👶",
+    "Bebecito 👶",
+    "Nena 👧",
+    "Nene 👦",
+    "Flaca 👩",
+    "Flaco 👨",
+    "Chispa ⚡",
+    "Ternurita 💕",
+    "Dulce 🍬",
+    "Cosita linda 🥰",
+    "Mi todo 🌟",
+    "Cielito ☁️",
+    "Chaparrita 👩",
+    "Chaparrito 👨",
+    "Piojita 🐛",
+    "Piojito 🐛",
+    "Churrita 🍫",
+    "Churrito 🍫",
+    "Gatita 🐱",
+    "Gatito 🐱",
+    "Leona 🦁",
+    "León 🦁",
+    "Chiquilina 👧",
+    "Chiquilín 👦",
+    "Mi bebé hermoso 👼",
+    "Bomboncita 🍬",
+    "Bomboncito 🍬",
+    "Cookie 🍪",
+    "Honey 🍯",
+    "Baby 👶",
+    "Sweetie 🍭",
+    "Love ❤️",
+    "Darling 💕",
+    "Sunshine ☀️",
+    "Angel 😇",
+    "Panda 🐼",
+    "Koala 🐨",
+    "Chocolatita 🍫",
+    "Chocolatito 🍫",
+    "Caramelito 🍬",
+    "Canela 🍪",
+    "Fresita 🍓",
+    "Melocotón 🍑",
+    "Miel 🍯",
+    "Azúcar 🍬",
+    "Pastelito 🎂",
+    "Cupcake 🧁",
+    "Bizcochito 🍪",
+    "Muffin 🧁",
+    "Estrella ⭐",
+    "Lucerito 💡",
+    "Mariposa 🦋",
+    "Sirenita 🧜‍♀️",
+    "Mi universo 🌌",
+    "Mi locura 🤪",
+    "Ojitos 👀",
+    "Risitas 😄",
+    "Traviesa 😈",
+    "Travieso 😈",
+    "Tigresa 🐯",
+    "Tigre 🐯",
+    "Bella 👸",
+    "Hermosa 🌹",
+    "Guapo 🤵",
+    "Bonita 🌸",
+    "Mi razón 💭",
+    "Mi felicidad 😊",
+    "Encanto ✨",
+    "Preciosa 💎",
+    "Precioso 💎"
+];
+
+// Detectar si es móvil para ajustar cantidad de palabras
+const isMobile = window.innerWidth <= 768;
+const total = isMobile ? 120 : 200;
+
+for(let i = 0; i < total; i++){
+
+    const text = document.createElement("div");
+    text.className = "text";
+
+    text.innerText =
+        words[Math.floor(Math.random() * words.length)];
+
+    galaxy.appendChild(text);
+}
+
+// Función para actualizar posiciones del corazón con animación
+function updateHeartShape() {
+    const texts = document.querySelectorAll(".text");
+    const totalTexts = texts.length;
+    
+    // Detectar si es móvil
+    const isMobile = window.innerWidth <= 768;
+    const baseRadius = isMobile ? 60 : 100; // Radio más pequeño en móvil
+    const radiusIncrement = isMobile ? 30 : 50; // Incremento más pequeño en móvil
+    
+    texts.forEach((text, i) => {
+        // Distribuir palabras por toda la pantalla
+        const angle = (i / totalTexts) * Math.PI * 2;
+        const radius = baseRadius + (i % 10) * radiusIncrement;
+        
+        // Posiciones distribuidas en espiral por toda la pantalla
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        const z = (i % 20 - 10) * (isMobile ? 3 : 5); // Profundidad menor en móvil
+        
+        text.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+    });
+}
+
+// Actualizar la forma del corazón
+updateHeartShape();
+
+// Actualizar posiciones al redimensionar la ventana
+window.addEventListener('resize', () => {
+    updateHeartShape();
+});
+
+// Actualizar posiciones al cambiar orientación en móviles
+window.addEventListener('orientationchange', () => {
+    setTimeout(() => {
+        updateHeartShape();
+    }, 100);
+});
+
+// Función para reproducir música
+function playMusic() {
+    const audio = document.getElementById('backgroundMusic');
+    const playButton = document.getElementById('playButton');
+    const welcomeMessage = document.getElementById('welcomeMessage');
+    const musicIndicator = document.getElementById('musicIndicator');
+    const volumeControl = document.getElementById('volumeControl');
+    const romanticMessage = document.getElementById('romanticMessage');
+    
+    audio.volume = 0.5; // Volumen inicial
+    
+    audio.play().then(() => {
+        playButton.style.display = 'none';
+        welcomeMessage.style.display = 'none';
+        musicIndicator.style.display = 'block';
+        volumeControl.style.display = 'block';
+        romanticMessage.style.display = 'block';
+        console.log('Música reproduciéndose');
+    }).catch(error => {
+        console.log('Error al reproducir música:', error);
+        playButton.style.display = 'block';
+        welcomeMessage.style.display = 'none';
+        musicIndicator.style.display = 'none';
+        volumeControl.style.display = 'none';
+        romanticMessage.style.display = 'none';
+    });
+}
+
+// Control de volumen
+document.getElementById('volumeControl').addEventListener('input', (e) => {
+    const audio = document.getElementById('backgroundMusic');
+    audio.volume = e.target.value;
+});
+
+// Intentar reproducir música al cargar la página
+document.addEventListener('DOMContentLoaded', () => {
+    playMusic();
+});
+
+// Intentar reproducir música al hacer clic en cualquier parte
+document.addEventListener('click', () => {
+    playMusic();
+});
+
+// Botón de respaldo para reproducir música
+document.getElementById('playButton').addEventListener('click', () => {
+    playMusic();
+});
+
+</script>
+
+</body>
+</html>
